@@ -397,7 +397,9 @@ module.controller("controller", [ "$scope","$window", "$location", "service", '$
 					 $scope.martsiaInstance.types,
 					 web3.utils.asciiToHex(hashLinks.data.hash1),
 					 web3.utils.asciiToHex(hashLinks.data.hash2),
-				 ).send({ from: (new Web3("http://127.0.0.1:7545")).eth.accounts.wallet.add("0x0118552def9b0b3b1963d644bf7dd57456f9ae9597c227de2e1d3ba1a3fd2e74").address });
+				 ).send({
+                                                from: $scope.user.address
+                                        });
 
 				console.log(instance.martsiaId);
 				console.log($scope.martsiaInstance.elementWithConditions)
@@ -413,7 +415,9 @@ module.controller("controller", [ "$scope","$window", "$location", "service", '$
 					 $scope.martsiaInstance.publicvariables,
 					 $scope.martsiaInstance.operators,
 					 $scope.martsiaInstance.values,
-				 ).send({ from: (new Web3("http://127.0.0.1:7545")).eth.accounts.wallet.add("0x0118552def9b0b3b1963d644bf7dd57456f9ae9597c227de2e1d3ba1a3fd2e74").address });
+				 ).send({
+                                                from: $scope.user.address
+                                        });
 				 console.log(condition);
 			}
 			$scope.addReader = function(key){
