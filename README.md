@@ -4,7 +4,7 @@
 
 This repository contains the implementation of the CONFidentiality EnforcemenT TransparencY (CONFETTY) tool submitted to the Forum Track of the 38th International Conference on Advanced Information Systems Engineering ([CAiSE'26](https://caise26.polimi.it/)).
 
-CONFETTY is an architecture for blockchain-based Process-Aware Information Systems that preserves the confidentiality of exchanged information while maintaining public enforcement and transparency of process execution. CONFETTY employs smart contracts to encode and enforce business process logic while logging interactions between parties. It resorts to Multi-Authority Attribute-Based Encryption (MA-ABE) to specify the access rights of different parties to activity data payloads and information artifacts, thus safeguarding confidentiality.
+CONFETTY is a prototypical blockchain-based process-aware information system preserving the confidentiality of exchanged information while maintaining public enforcement and transparency of process execution. CONFETTY employs smart contracts to encode and enforce business process logic while logging interactions between parties. It resorts to Multi-Authority Attribute-Based Encryption (MA-ABE) to specify the access rights of different parties to activity data payloads and information artifacts, thus safeguarding confidentiality.
 
 ## Video presentation
 Below we present a step-by-step video demonstrating the local execution of CONFETTY.
