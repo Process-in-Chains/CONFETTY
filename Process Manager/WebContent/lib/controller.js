@@ -429,19 +429,45 @@ module.controller("controller", [ "$scope","$window", "$location", "service", '$
 				console.log($scope.instance)
 				$scope.model = model;
 				if(Object.keys($scope.martsiaInstance).length === 0 && $scope.martsiaInstance.constructor === Object) {
-					service.deploy(instance.id, $cookies.get('UserId')).then(async function (response) {
-						sessionStorage.setItem('contract', JSON.stringify(response.data));
-						service.generateMartsiaInstance(instanceId, $cookies.get('UserId')).then(async function (response) {
-							$scope.martsiaInstance = response.data;
-							console.log(response.data);
-							$cookies.put('taskIdAndMartsiaId', JSON.stringify(response.data.taskIdAndMartsiaId));
-							for (let taskId in $scope.martsiaInstance.taskIdAndMartsiaId) {
-							let martsiaId = $scope.martsiaInstance.taskIdAndMartsiaId[taskId];
-							$scope.martsiaIdToTaskName[martsiaId] =
-								$scope.instance.deployedContract.taskIdAndName[taskId];
-							}
-							//console.log(JSON.parse($cookies.get('taskIdAndMartsiaId')));
+					service.deploy(
+						instance.id,
+						$cookies.get('UserId')
+					).then(async function (deployResponse) {
 
+						// prendo il deployed contract direttamente dalla response per far uscire i messaggi associati
+						// durante il define policies
+						const deployedContract = deployResponse.data;
+
+						sessionStorage.setItem(
+							'contract',
+							JSON.stringify(deployedContract)
+						);
+
+						// aggiorno l'oggetto locale.
+						$scope.instance.deployedContract =
+							deployedContract;
+
+						service.generateMartsiaInstance(
+							instanceId,
+							$cookies.get('UserId')
+						).then(function (martsiaResponse) {
+
+							$scope.martsiaInstance =
+								martsiaResponse.data;
+
+							$scope.martsiaIdToTaskName = {};
+
+							for (
+								const taskId
+								in $scope.martsiaInstance.taskIdAndMartsiaId
+								) {
+								const martsiaId =
+									$scope.martsiaInstance
+										.taskIdAndMartsiaId[taskId];
+
+								$scope.martsiaIdToTaskName[martsiaId] =
+									deployedContract.taskIdAndName[taskId];
+							}
 						});
 					});
 				}
