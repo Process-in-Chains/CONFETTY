@@ -4,6 +4,7 @@ from decouple import config
 import io
 import sqlite3
 import ipfshttpclient
+import re
 from env_manager import authorities_names, authorities_names_and_addresses
 
 
@@ -22,10 +23,50 @@ def normalize(word):
 
 
 # Normalize the role string for the frontend
+# Divides the policy keeping the logical operators (AND, OR)
 def normalize_total(policy):
-    last_at = policy.rfind("@")
-    first_part = normalize(policy[:last_at])
-    return first_part + policy[last_at:]
+    if not isinstance(policy, str) or not policy.strip():
+        raise ValueError("Empty or invalid policy")
+
+    # AND, OR
+    parts = re.split(
+        r"\s+(AND|OR)\s+",
+        policy.strip(),
+        flags=re.IGNORECASE
+    )
+
+    normalized_parts = []
+
+    for part in parts:
+        part = part.strip()
+
+        if not part:
+            continue
+
+        if part.upper() == "AND":
+            normalized_parts.append("and")
+            continue
+
+        if part.upper() == "OR":
+            normalized_parts.append("or")
+            continue
+
+        # every attribute must be in the following form Role@Authority.
+        last_at = part.rfind("@")
+
+        if last_at == -1:
+            raise ValueError(
+                "Missing Authority for the attribute: {}".format(part)
+            )
+
+        attribute = part[:last_at]
+        authority = part[last_at:]
+
+        normalized_parts.append(
+            normalize(attribute) + authority
+        )
+
+    return " ".join(normalized_parts)
 
 
 # The Attribute Certifier saves on the blockchain the IPFS link containing the actors' attributes
